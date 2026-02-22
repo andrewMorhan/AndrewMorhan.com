@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andrew Morhan - Portfolio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Andrew Morhan</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/projects">Projects</a>
+      <a href="/work">Work Experience</a>
+      <a href="/classes">Classes</a>
+      <a href="/resume">Resume</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PillDose</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<section class="pilldose-page">
+
+  <!-- PLANNING SECTION -->
+  <div class="pilldose-section">
+    <h1 class="pilldose-title">PillDose</h1>
+    <p class="pilldose-subtitle">Biometric pill dispensing system (Arduino + fingerprint auth + servo + LCD + LEDs).</p>
+<section class="pilldose-section">
+  <h2 class="pilldose-h2">Code Overview</h2>
+  <p class="pilldose-paragraph">
+    The PillDose system is powered by an Arduino Uno and integrates multiple hardware components through structured and modular C++ code. 
+    The program initializes communication with the fingerprint sensor, LCD display, servo motor, and LED indicators during setup. 
+    In the main loop, the system continuously waits for a fingerprint scan. When a fingerprint is detected, the program converts 
+    the image into a digital template and searches the stored database for a match.
+  </p>
+
+  <p class="pilldose-paragraph">
+    If a valid fingerprint is recognized, the system grants access by activating the green LED, displaying confirmation on the LCD, 
+    and actuating the servo motor to dispense a pill. If no match is found, access is denied and the red LED signals rejection. 
+    The logic is separated into helper functions such as <strong>getFingerprintID()</strong>, 
+    <strong>validAccess()</strong>, and <strong>invalidAccess()</strong> to keep the structure clean, readable, 
+    and easy to expand in future iterations (such as adding a true 24-hour lockout mechanism).
+  </p>
+</section>
+
+      <div class="pilldose-planning-text">
+        <h2>Planning</h2>
+        <p>
+          During the planning process for the PillDose project, I began by designing the base structure in SolidWorks,
+          which allowed me to create a precise and functional housing for all core components, including the Arduino Uno,
+          servo motor, fingerprint sensor, and LCD display. Using CAD software helped me visualize spacing, alignment, and
+          mounting positions before physically assembling anything, reducing potential design errors. I also developed
+          orthographic drawings to clearly represent the front, top, and side views of the base, ensuring accurate
+          dimensions and improving overall structural planning. Alongside the design phase, I carefully researched and
+          ordered all necessary components from Amazon while maintaining a strict budget of under $50, balancing
+          affordability with functionality. This budgeting constraint required comparing prices, selecting compatible
+          parts, and prioritizing essential components to keep the project both cost effective and practical.
+        </p>
+      </div>
+    </div>
+  </div>
+
+ <!-- CODING -->
+  <section class="pilldose-section">
+    <h2>Coding</h2>
+
+    <div class="pilldose-code-wrap">
+      <div class="pilldose-code-toolbar">
+        <span>pilldose.ino</span>
+        <div>
+          <button class="pilldose-btn" id="copyBtn">Copy</button>
+          <button class="pilldose-btn" id="toggleCodeBtn">See More</button>
+        </div>
+      </div>
+
+      <div class="pilldose-code-box" id="codeContainer">
+        <pre id="codeBlock" class="pilldose-pre"><code>
+#include &lt;Adafruit_Fingerprint.h&gt;
+#include &lt;SoftwareSerial.h&gt;
+#include &lt;Servo.h&gt;
+#include &lt;LiquidCrystal.h&gt;
+
+
+SoftwareSerial mySerial(4, 5);
+Adafruit_Fingerprint finger = Adafruit_Fingerprint(&mySerial);
+
+
+Servo myServo;
+
+
+const int greenLED = 2;
+const int redLED = 3;
+
+
+LiquidCrystal lcd(12, 11, 6, 7, 8, 10);
+
+void setup() {
+  Serial.begin(9600);
+  mySerial.begin(57600);
+  finger.begin(57600);
+
+  myServo.attach(9);
+  myServo.write(92); 
+  delay(50);
+  myServo.detach(); 
+
+  pinMode(greenLED, OUTPUT);
+  pinMode(redLED, OUTPUT);
+  digitalWrite(greenLED, LOW);
+  digitalWrite(redLED, LOW);
+
+  lcd.begin(16, 2);
+  lcd.setCursor(0, 0);
+  lcd.print("Initializing...");
+
+  if (finger.verifyPassword()) {
+    Serial.println("Fingerprint sensor detected!");
+    lcd.setCursor(0, 1);
+    lcd.print("Sensor Ready");
+  } else {
+    Serial.println("Fingerprint sensor not found :(");
+    lcd.setCursor(0, 1);
+    lcd.print("Sensor Failed");
+    while (1);
+  }
+
+  delay(2000);
+  lcd.clear();
+}
+
+void loop() {
+  lcd.setCursor(0, 0);
+  lcd.print("Place Finger");
+  Serial.println("Waiting for fingerprint...");
+
+  while (finger.getImage() != FINGERPRINT_OK) {
+    delay(100);
+  }
+
+  int result = getFingerprintID();
+
+  if (result == FINGERPRINT_OK) {
+    validAccess();
+  } else {
+    invalidAccess();
+  }
+
+  while (finger.getImage() != FINGERPRINT_NOFINGER) {
+    delay(50);
+  }
+
+  delay(500);
+}
+
+int getFingerprintID() {
+  if (finger.image2Tz() != FINGERPRINT_OK) return -1;
+  if (finger.fingerSearch() != FINGERPRINT_OK) return -1;
+  return FINGERPRINT_OK;
+}
+
+void validAccess() {
+  Serial.println("Access Granted!");
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Access Granted");
+
+  digitalWrite(greenLED, HIGH);
+  digitalWrite(redLED, LOW);
+
+  
+  Serial.println("Spinning servo ~135 degrees to drop pill...");
+  myServo.attach(9);
+  myServo.write(180);    
+  delay(375);            
+  myServo.write(92);     
+  delay(50);             
+  myServo.detach();      
+
+  delay(1000);
+  digitalWrite(greenLED, LOW);
+
+  for (int i = 5; i >= 0; i--) {
+    lcd.setCursor(0, 1);
+    lcd.print("Next in:");
+    lcd.print(i);
+    lcd.print("sec");
+    delay(1000);
+  }
+
+  lcd.clear();
+}
+
+void invalidAccess() {
+  Serial.println("Access Denied!");
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Access Denied!");
+
+  digitalWrite(greenLED, LOW);
+  digitalWrite(redLED, HIGH);
+  delay(1000);
+  digitalWrite(redLED, LOW);
+
+  lcd.clear();
+}
+
+
+        </code></pre>
+
+        <div class="pilldose-fade" id="codeFade"></div>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const toggleBtn = document.getElementById("toggleCodeBtn");
+  const codeContainer = document.getElementById("codeContainer");
+  const fade = document.getElementById("codeFade");
+  const copyBtn = document.getElementById("copyBtn");
+  const codeBlock = document.getElementById("codeBlock");
+
+  toggleBtn.addEventListener("click", () => {
+    const expanded = codeContainer.classList.toggle("expanded");
+    toggleBtn.textContent = expanded ? "See Less" : "See More";
+    fade.style.display = expanded ? "none" : "block";
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(codeBlock.innerText);
+    copyBtn.textContent = "Copied!";
+    setTimeout(() => copyBtn.textContent = "Copy", 1200);
+  });
+
+});
+</script>
+
+<!-- COMPETITION SECTION -->
+<section class="pilldose-section">
+
+  <h2>Competition</h2>
+
+  <p>
+    PillDose was presented at an invite-only engineering competition where selected
+    students showcased independent projects to faculty and industry judges.
+    Competing against multiple teams, I earned <strong>second place overall</strong>
+    while being the only solo competitor in the event.
+  </p>
+
+  <p>
+    Unlike most participants who competed in groups, I independently handled
+    the design, CAD modeling, component sourcing, programming, system integration,
+    and presentation. This required managing both the technical development and
+    the strategic communication of the project under competitive evaluation.
+  </p>
+
+  <p>
+    The project was formally presented through a technical poster, live demonstration,
+    and Q&A session with judges. The recognition reinforced the system’s design quality,
+    functionality, and practical application.
+  </p>
+
+  <div class="competition-gallery">
+
+  <div class="competition-item">
+    <img src="{{ url_for('static', filename='images/EngrCompPoster.jpeg') }}" alt="Competition Poster">
+    <p class="competition-caption">Official competition poster presentation.</p>
+  </div>
+
+  <div class="competition-item">
+    <img src="{{ url_for('static', filename='images/PillDose_Presentation.jpeg') }}" alt="Competition Photo">
+    <p class="competition-caption">Live demonstration during competition.</p>
+  </div>
+
+  <div class="competition-item">
+    <img src="{{ url_for('static', filename='images/EngrCompEmail.png') }}" alt="Competition Email Invite">
+    <p class="competition-caption">Official invite-only competition email.</p>
+  </div>
+
+</div>
+
+
+</section>
+
+</body>
+</html>
+</section>
+  </script>
+</body>
+</html>
+</div>
+</section>
+  <footer>
+  <p>© 2026 Andrew Morhan</p>
+  <p>
+    📧 <a href="mailto:andrewmorhann@gmail.com">andrewmorhann@gmail.com</a> | 
+    🔗 <a href="https://www.linkedin.com/in/andrewmorhan/" target="_blank">LinkedIn</a>
+  </p>
+</footer>
+</body>
+</html>

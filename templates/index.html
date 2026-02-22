@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andrew Morhan - Portfolio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Andrew Morhan</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/projects">Projects</a>
+      <a href="/work">Work Experience</a>
+      <a href="/classes">Classes</a>
+      <a href="/resume">Resume</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="hero">
+    <h2>Electrical Engineering Student</h2>
+    <p>Electrical Engineering student at Henry Ford College who enjoys designing,
+        building, and testing applicable engineering systems through personal projects.</p>
+    
+    <img src="{{ url_for('static', filename='images/FrontPagePhoto.jpeg') }}" 
+         alt="Front Page Photo" 
+         class="front-photo">
+
+ <section class="content">
+    <p class="bio-text">
+        I enjoy building and testing applicable systems through personal projects
+        and coursework, with the goal of contributing to practical, impactful
+        engineering solutions.
+    </p>
+
+    <div class="learn-card">
+    <h3>Learn More About Me</h3>
+    <p>
+        Explore my background, coursework, and long term goals
+        in Electrical Engineering.
+    </p>
+
+    <a href="/about" class="about-button">
+        View My About Page →
+    </a>
+</div>
+</section>
+  <footer>
+  <p>© 2026 Andrew Morhan</p>
+  <p>
+    📧 <a href="mailto:andrewmorhann@gmail.com">andrewmorhann@gmail.com</a> | 
+    🔗 <a href="https://www.linkedin.com/in/andrewmorhan/" target="_blank">LinkedIn</a>
+  </p>
+</footer>
+</body>
+</html>

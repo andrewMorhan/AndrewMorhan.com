@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andrew Morhan - Portfolio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Andrew Morhan</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/projects">Projects</a>
+      <a href="/work">Work Experience</a>
+      <a href="/classes">Classes</a>
+      <a href="/resume">Resume</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+
+
+<div class="projects-wrapper">
+  <h2>Projects</h2>
+  <div class="projects-grid">
+  </div>
+</div>
+
+
+<div class="projects-grid">
+
+  <a class="project-card" href="/projects/portfolio">
+    <img src="{{ url_for('static', filename='images/projects/portfolio.png') }}" alt="AndrewMorhan.com Portfolio">
+    <div class="project-info">
+      <h3>This Website (AndrewMorhan.com)</h3>
+      <p>Flask portfolio site with clean layout and sections.</p>
+    </div>
+  </a>
+
+<a class="project-card" href="{{ url_for('project_pilldose') }}">
+  <img src="{{ url_for('static', filename='images/PillDose_Presentation.jpeg') }}" alt="PillDose">
+  <div class="project-info">
+    <h3>PillDose</h3>
+    <p>Fingerprint-secured pill dispenser with LCD + LEDs + servo dispensing.</p>
+  </div>
+</a>
+
+  <a class="project-card" href="/projects/traffic-nox">
+    <img src="{{ url_for('static', filename='images/projects/traffic_nox.png') }}" alt="Traffic NOx Prediction">
+    <div class="project-info">
+      <h3>Traffic NOx Prediction</h3>
+      <p>Regression model predicting NOx from traffic data.</p>
+    </div>
+  </a>
+
+  <a class="project-card" href="/projects/brake-caliper">
+    <img src="{{ url_for('static', filename='images/projects/brake_caliper.jpg') }}" alt="Brake Caliper">
+    <div class="project-info">
+      <h3>Brake Caliper</h3>
+      <p>Mechanical project work and documentation.</p>
+    </div>
+  </a>
+
+</div>
+
+
+</section>
+  <footer>
+  <p>© 2026 Andrew Morhan</p>
+  <p>
+    📧 <a href="mailto:andrewmorhann@gmail.com">andrewmorhann@gmail.com</a> | 
+    🔗 <a href="https://www.linkedin.com/in/andrewmorhan/" target="_blank">LinkedIn</a>
+  </p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andrew Morhan - Portfolio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Andrew Morhan</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/projects">Projects</a>
+      <a href="/work">Work Experience</a>
+      <a href="/classes">Classes</a>
+      <a href="/resume">Resume</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic NOx Regression Project</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <section class="project-container">
+
+    <h1>Traffic NOx Emissions Regression Model</h1>
+    <p class="project-duration">ENGR-125 | Machine Learning Regression</p>
+
+    <div class="project-links">
+      <a href="{{ url_for('static', filename='project8_andrewmorhan.py') }}" target="_blank" rel="noopener">
+        View Python Code
+      </a>
+      <a href="{{ url_for('static', filename='Project8_AndrewAndTrevor.pptx') }}" target="_blank" rel="noopener">
+        View Presentation
+      </a>
+    </div>
+
+    <h2>Project Overview</h2>
+    <p>
+      This project focuses on predicting Nitrogen Oxide (NOx) pollution using traffic and environmental variables
+      (humidity, temperature, windspeed, car/truck counts, and wind direction). NOx exposure is strongly linked to
+      respiratory issues and can worsen asthma symptoms over time, making accurate prediction valuable for public
+      health and environmental engineering.
+    </p>
+
+    <h2>Dataset Preview</h2>
+    <div class="project-image">
+      <img src="{{ url_for('static', filename='images/excel.png') }}">') }}"
+           "Traffic dataset shown in Excel"
+           
+    </div>
+
+    <p>
+      The dataset was cleaned by removing date/time columns, inspecting missing values, and splitting the data
+      into training and testing sets. PM2.5 was excluded due to its similarity with NOx, which created issues
+      during training and prediction.
+    </p>
+
+    <h2>Model Development</h2>
+    <ul>
+      <li>Data cleaning and preprocessing</li>
+      <li>Train/test split and feature/label separation</li>
+      <li>Normalization layer for numeric inputs</li>
+      <li>Linear regression (single-variable and multi-variable)</li>
+      <li>Deep Neural Network regression (TensorFlow / Keras)</li>
+      <li>Prediction and error analysis</li>
+    </ul>
+
+    <h2>Results</h2>
+    <div class="project-image">
+      <img src="{{ url_for('static', filename='images/results.png') }}"> }}"
+           "Model results: predicted vs actual / training performance"
+          
+    </div>
+
+    <p>
+      The trained model showed a noticeable relationship between humidity levels and NOx output. Predicted vs.
+      actual plots showed a reasonable fit, with some variance remaining in edge cases. Loss curves indicated the
+      model learned meaningful patterns without extreme overfitting.
+    </p>
+
+    <h2>Challenges</h2>
+    <ul>
+      <li>Selecting the best variables for stable learning</li>
+      <li>Removing date/time to avoid formatting and training errors</li>
+      <li>Dropping PM2.5 because it interfered with prediction performance</li>
+    </ul>
+
+    <h2>Real-World Application</h2>
+    <p>
+      This model can help environmental engineers and scientists forecast NOx pollution trends and support
+      decisions related to traffic planning, emissions reduction, and public health protection.
+    </p>
+
+    <h2>Skills Demonstrated</h2>
+    <ul>
+      <li>Python (Pandas, NumPy)</li>
+      <li>Data visualization (Matplotlib, Seaborn)</li>
+      <li>TensorFlow / Keras regression modeling</li>
+      <li>Data preprocessing and feature engineering</li>
+      <li>Engineering focused analysis and reporting</li>
+    </ul>
+
+  </section>
+</body>
+</html>
+
+
+</div>
+</section>
+  <footer>
+  <p>© 2026 Andrew Morhan</p>
+  <p>
+    📧 <a href="mailto:andrewmorhann@gmail.com">andrewmorhann@gmail.com</a> | 
+    🔗 <a href="https://www.linkedin.com/in/andrewmorhan/" target="_blank">LinkedIn</a>
+  </p>
+</footer>
+</body>
+</html>

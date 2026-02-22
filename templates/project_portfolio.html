@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Website Description - Andrew Morhan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Andrew Morhan</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/projects">Projects</a>
+        <a href="/work">Work Experience</a>
+        <a href="/classes">Classes</a>
+        <a href="/resume">Resume</a>
+        <a href="/contact">Contact</a>
+        <a href="/website" class="active">Website</a>
+    </nav>
+</header>
+
+<main style="max-width: 900px; margin: 40px auto; padding: 20px; line-height: 1.6;">
+
+    <h2>Website Overview</h2>
+    <p>
+        This portfolio website was developed using Flask to showcase my engineering projects,
+        academic coursework, and professional experience in a structured and scalable format.
+        The goal was to create a clean, professional web application that demonstrates both
+        front-end design and back-end routing logic.
+    </p>
+
+    <h2>Purpose</h2>
+    <p>
+        The purpose of building this website was to strengthen my understanding of full-stack
+        web development concepts including routing, templating, static file organization,
+        and deployment preparation. It also serves as a centralized digital portfolio
+        for recruiters and professionals to view my technical work.
+    </p>
+
+    <h2>Technology Stack</h2>
+    <ul>
+        <li>Python (Flask)</li>
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>Jinja Templating</li>
+        <li>Git & GitHub</li>
+    </ul>
+
+    <h2>Project Structure</h2>
+    <pre>
+app.py
+templates/
+    home.html
+    about.html
+    projects.html
+    work.html
+    classes.html
+    resume.html
+    contact.html
+static/
+    style.css
+    images/
+    </pre>
+
+    <h2>Development Process</h2>
+
+    <h3>Planning</h3>
+    <p>
+        I first outlined the navigation structure and determined the required routes
+        for each section of the site. This ensured logical organization and scalability.
+    </p>
+
+    <h3>Backend Development</h3>
+    <p>
+        Using Flask, I created individual routes for each page and structured
+        templates within the templates directory. I ensured proper linking between
+        pages using URL routing.
+    </p>
+
+    <h3>Frontend Design</h3>
+    <p>
+        The interface was styled using CSS to maintain a consistent layout across
+        all pages. Emphasis was placed on readability, alignment, and professional
+        presentation.
+    </p>
+
+    <h3>Testing & Debugging</h3>
+    <p>
+        Throughout development, I resolved routing errors, corrected file structure
+        issues, and refined layout inconsistencies to ensure smooth navigation
+        and performance.
+    </p>
+
+    <h2>Challenges & Solutions</h2>
+    <p>
+        One of the primary challenges was maintaining consistent styling across
+        multiple templates while avoiding redundancy. Careful organization of
+        static files and template structure allowed for clean and maintainable code.
+    </p>
+
+    <h2>Future Improvements</h2>
+    <ul>
+        <li>Deploy the website to a production hosting service</li>
+        <li>Add database integration for dynamic content</li>
+        <li>Improve responsiveness and animation effects</li>
+        <li>Implement user authentication features</li>
+    </ul>
+
+    <h2>Source Code</h2>
+    <p>
+        The full source code for this project is available on GitHub.
+    </p>
+    <p>
+        <a href="https://github.com/YOUR_USERNAME/YOUR_REPO" target="_blank">
+            View Source Code on GitHub
+        </a>
+    </p>
+
+</main>
+
+<footer>
+    <p>© 2026 Andrew Morhan</p>
+    <p>
+        📧 <a href="mailto:andrewmorhann@gmail.com">andrewmorhann@gmail.com</a> |
+        🔗 <a href="https://www.linkedin.com/in/andrewmorhan/" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+</footer>
+
+</body>
+</html>

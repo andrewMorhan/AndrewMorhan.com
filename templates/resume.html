@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume - Andrew Morhan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+  <h1>Andrew Morhan</h1>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/projects">Projects</a>
+    <a href="/work">Work Experience</a>
+    <a href="/classes">Classes</a>
+    <a href="/resume" class="active">Resume</a>
+    <a href="/contact">Contact</a>
+  </nav>
+</header>
+
+<main class="resume-page">
+  <h2>Resume</h2>
+  <p>View or download my resume below.</p>
+
+  <div class="resume-buttons">
+    <a class="btn"
+       href="{{ url_for('static', filename='images/AndrewMorhanResume.pdf') }}"
+       target="_blank" rel="noopener">
+      Open in New Tab
+    </a>
+
+    <a class="btn btn-outline"
+       href="{{ url_for('static', filename='images/AndrewMorhanResume.pdf') }}"
+       download>
+      Download PDF
+    </a>
+  </div>
+
+  <div class="resume-viewer">
+    <iframe
+      class="resume-iframe"
+      src="{{ url_for('static', filename='images/AndrewMorhanResume.pdf') }}"
+      title="Andrew Morhan Resume">
+    </iframe>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 Andrew Morhan</p>
+  <p>
+    📧 <a href="mailto:andrewmorhann@gmail.com">andrewmorhann@gmail.com</a> |
+    🔗 <a href="https://www.linkedin.com/in/andrewmorhan/" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+</footer>
+
+</body>
+</html>

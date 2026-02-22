@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Andrew Morhan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Andrew Morhan</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/projects">Projects</a>
+            <a href="/work">Work Experience</a>
+            <a href="/classes">Classes</a>
+            <a href="/resume">Resume</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </header>
+
+<main>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Work Experience</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <section class="projects-section">
+    <h1 class="projects-title">Work Experience</h1>
+    <p class="projects-subtitle">Pick a role to see details, responsibilities, and what I learned.</p>
+
+    <div class="projects-grid">
+
+      <a class="project-card" href="/work-experience/student-ambassador">
+        <img class="project-thumb" src="{{ url_for('static', filename='images/HenryFord.jpg') }}" alt="Henry Ford College">
+        <div class="project-card-content">
+          <h2 class="project-card-title">Student Ambassador</h2>
+          <p class="project-card-desc">Office based support, organization, and communication in a campus environment.</p>
+          <span class="project-card-cta">Learn more →</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="/work-experience/body-shop">
+        <img class="project-thumb" src="{{ url_for('static', filename='images/NorthStarAuto.png') }}" alt="Body Shop">
+        <div class="project-card-content">
+          <h2 class="project-card-title">Body Shop Assistant Mechanic</h2>
+          <p class="project-card-desc">4 years hands on work supporting repairs, workflow, and shop operations.</p>
+          <span class="project-card-cta">Learn more →</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="/work-experience/planet-fitness">
+        <img class="project-thumb" src="{{ url_for('static', filename='images/Planet-Fitness-Logo.png') }}" alt="Planet Fitness">
+        <div class="project-card-content">
+          <h2 class="project-card-title">Planet Fitness</h2>
+          <p class="project-card-desc">Customer service + facility support in a fast paced environment.</p>
+          <span class="project-card-cta">Learn more →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+</body>
+</html>
+
+
+ 
+    <footer>
+        <p>© 2026 Andrew Morhan</p>
+        <p>
+            📧 <a href="mailto:andrewmorhann@gmail.com">andrewmorhann@gmail.com</a> | 
+            🔗 <a href="https://www.linkedin.com/in/andrewmorhan/" target="_blank">LinkedIn</a>
+        </p>
+    </footer>
+</body>
+</html>

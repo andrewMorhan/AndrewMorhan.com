@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andrew Morhan - Portfolio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Andrew Morhan</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/projects">Projects</a>
+      <a href="/work">Work Experience</a>
+      <a href="/classes">Classes</a>
+      <a href="/resume">Resume</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+<section class="project-description">
+
+ <main class="caliper-page">
+
+  <h1>Brake Caliper – CAD Modeling Project</h1>
+
+  <section class="caliper-overview">
+    <p>
+      This Single Piston Brake Caliper was designed and modeled over the course 
+      of <strong>1 Month (November 2025)</strong>. The project focused on 
+      understanding hydraulic braking systems and translating real-world 
+      mechanical components into accurate SolidWorks assemblies.
+    </p>
+
+    <p>
+      The planning phase involved researching real brake caliper systems, 
+      studying hydraulic force conversion, and sketching preliminary layouts 
+      before beginning the CAD modeling process. This structured approach 
+      significantly strengthened my research workflow and technical sketching skills.
+    </p>
+
+    <p>
+      Throughout the project, I improved my ability to design fully constrained 
+      assemblies, manage part relationships, and apply precise mechanical tolerances. 
+      This project reinforced my strength in CAD modeling and advanced my 
+      SolidWorks proficiency.
+    </p>
+  </section>
+
+
+  <h2>CAD Modeling</h2>
+
+  <div class="caliper-images">
+
+    <div class="image-card">
+      <img src="{{ url_for('static', filename='images/Assembly.png') }}" 
+           alt="Normal Assembly View">
+      <p>Normal assembly view of the brake caliper.</p>
+    </div>
+
+    <div class="image-card">
+      <img src="{{ url_for('static', filename='images/Exploded.png') }}" 
+           alt="Exploded View">
+      <p>Exploded view showing internal components and assembly structure.</p>
+    </div>
+
+  </div>
+
+
+  <section class="caliper-components">
+
+    <h2>Component Breakdown</h2>
+
+    <div class="component-grid">
+
+      <div>
+        <h3>Caliper Body</h3>
+        <p>Main structural housing that converts hydraulic pressure into clamping force.</p>
+      </div>
+
+      <div>
+        <h3>Piston Bore</h3>
+        <p>Guides piston motion when brake fluid pressure is applied.</p>
+      </div>
+
+      <div>
+        <h3>Brake Pads</h3>
+        <p>Inner pad is pushed by piston, outer pad clamps via sliding mechanism.</p>
+      </div>
+
+      <div>
+        <h3>Guide Pins</h3>
+        <p>Allow lateral caliper movement for even pressure distribution.</p>
+      </div>
+
+      <div>
+        <h3>Brake Line</h3>
+        <p>Transfers hydraulic fluid from master cylinder to caliper body.</p>
+      </div>
+
+      <div>
+        <h3>18mm Bolt System</h3>
+        <p>Standardized fastener design ensuring structural integrity.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section class="caliper-presentation">
+    <h2>Full SolidWorks Presentation</h2>
+    <p>View the complete technical presentation and bill of materials:</p>
+
+    <a class="presentation-btn"
+       href="{{ url_for('static', filename='BrakeCaliperSolidWorksPresentation.pptx') }}"
+       target="_blank">
+       View Presentation →
+    </a>
+  </section>
+
+</main>
+
+
+</div>
+</section>
+  <footer>
+  <p>© 2026 Andrew Morhan</p>
+  <p>
+    📧 <a href="mailto:andrewmorhann@gmail.com">andrewmorhann@gmail.com</a> | 
+    🔗 <a href="https://www.linkedin.com/in/andrewmorhan/" target="_blank">LinkedIn</a>
+  </p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Fitness - Andrew Morhan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Andrew Morhan</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/projects">Projects</a>
+        <a href="/work" class="active">Work Experience</a>
+        <a href="/classes">Classes</a>
+        <a href="/resume">Resume</a>
+        <a href="/contact">Contact</a>
+    </nav>
+</header>
+
+<section class="project-detail">
+
+    <a class="back-link" href="/work">← Back to Work Experience</a>
+
+    <h1 class="project-title">Planet Fitness — Team Member</h1>
+
+    <img 
+        class="project-hero"
+        src="{{ url_for('static', filename='images/Planet-Fitness-Logo.png') }}"
+        alt="Planet Fitness"
+    >
+
+    <h2>Overview</h2>
+    <p>
+        At Planet Fitness, I supported daily gym operations and helped create a clean, welcoming
+        environment for members. This role strengthened my customer service, consistency, and
+        attention to detail in a fast paced setting.
+    </p>
+
+    <h2>Key Responsibilities</h2>
+    <ul>
+        <li>Assisted members with check-in and addressed questions in a professional, friendly way.</li>
+        <li>Helped maintain cleanliness and organization across the facility to meet standards.</li>
+        <li>Supported front desk operations by staying attentive, organized, and reliable.</li>
+        <li>Worked with the team to keep the gym running smoothly during busy hours.</li>
+    </ul>
+
+    <h2>Skills & Strengths</h2>
+    <ul>
+        <li>Customer service and communication</li>
+        <li>Reliability and consistency</li>
+        <li>Problem solving and professionalism</li>
+        <li>Facility operations and attention to detail</li>
+        <li>Team collaboration</li>
+    </ul>
+
+    <h2>What I Learned</h2>
+    <ul>
+        <li>How to stay professional and calm while handling different personalities and requests.</li>
+        <li>How cleanliness and organization directly impact customer experience.</li>
+        <li>How to operate efficiently and support a team during peak hours.</li>
+    </ul>
+
+</section>
+
+<footer>
+    <p>© 2026 Andrew Morhan</p>
+    <p>
+        📧 <a href="mailto:andrewmorhann@gmail.com">andrewmorhann@gmail.com</a> | 
+        🔗 <a href="https://www.linkedin.com/in/andrewmorhan/" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+</footer>
+
+</body>
+</html>
