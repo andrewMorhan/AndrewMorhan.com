@@ -3,6 +3,10 @@ import os
 
 app = Flask(__name__)
 
+@app.route("/ping")
+def ping():
+    return "ok", 200
+
 @app.route("/")
 def home():
     return render_template("index.html")
